@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; media-src 'self' blob:; object-src 'none'; style-src 'self' 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinTranslate screen translation</title>
+  <link rel="stylesheet" href="snip-preview.css">
+  <script src="snip-preview.js" defer></script>
+</head>
+<body>
+  <div id="picture"><canvas id="capture-image" aria-label="Screen snip"></canvas></div>
+  <div id="toolbar" role="toolbar" aria-label="Screen translation">
+    <span id="status" role="status">Reading text…</span>
+    <button id="original" title="Toggle original image" aria-label="Toggle original image" aria-pressed="false" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14m-5-8 2 2-2 2m10-4-2 2 2 2"/></svg>
+    </button>
+    <button id="speak-text" title="Listen to translation" aria-label="Listen to translation" aria-pressed="false" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4Zm12-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+    </button>
+    <button id="copy-text" title="Copy text" aria-label="Copy text" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13M4 9h13M4 13h6"/><rect x="12" y="11" width="8" height="9" rx="1"/></svg>
+    </button>
+    <button id="copy-image" title="Copy image" aria-label="Copy image" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><rect x="8" y="8" width="13" height="13" rx="2"/><path d="m8 18 4-4 3 3 2-2 4 4"/></svg>
+    </button>
+    <button id="save-image" title="Save PNG" aria-label="Save PNG" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg>
+    </button>
+    <button id="close" title="Close (Esc)" aria-label="Close screen translation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</body>
+</html>

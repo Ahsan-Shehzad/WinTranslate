@@ -1,0 +1,69 @@
+{
+  "name": "wintranslate",
+  "version": "1.3.0",
+  "description": "A Windows translation workspace for text, conversations, screen snips, and presentations.",
+  "author": "WinTranslate",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.cjs",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.cjs",
+    "package": "electron --version && electron-builder --win portable --x64",
+    "package:installer": "electron --version && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "5.2.10",
+    "@huggingface/transformers": "3.8.1",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/chi_tra": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "opencc-js": "1.4.2",
+    "pinyin-pro": "3.29.5",
+    "tesseract.js": "6.0.1",
+    "undici": "7.24.4"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.0.12",
+    "playwright-core": "1.58.2"
+  },
+  "build": {
+    "appId": "local.wintranslate.desktop",
+    "productName": "WinTranslate",
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/*.node",
+      "**/*.dll",
+      "**/*.wasm",
+      "**/tesseract.js/src/worker-script/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "icon": "src/wintranslate.ico",
+      "signAndEditExecutable": false,
+      "target": "portable",
+      "artifactName": "WinTranslate-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "WinTranslate-Setup-${version}-${arch}.${ext}",
+      "installerIcon": "src/wintranslate.ico",
+      "uninstallerIcon": "src/wintranslate.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": false
+    }
+  }
+}

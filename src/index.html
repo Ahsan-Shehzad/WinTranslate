@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinTranslate</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/roboto/latin-400.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/roboto/latin-500.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/roboto/latin-700.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="brand-mark" data-icon="translate"></span><div>WinTranslate<small>DESKTOP STUDIO</small></div></div>
+    <nav class="navigation" aria-label="Workspace">
+      <p>WORKSPACE</p>
+      <button class="nav-button" data-page="translate" aria-current="page"><span data-icon="translate"></span>Translate</button>
+      <button class="nav-button" data-page="conversation"><span data-icon="conversation"></span>Conversation</button>
+      <button class="nav-button" data-page="snip"><span data-icon="scan"></span>Screen snip</button>
+      <button class="nav-button" data-page="captions"><span data-icon="captions"></span>Live captions</button>
+      <p>LIBRARY</p>
+      <button class="nav-button" data-page="library"><span data-icon="bookmark"></span>Saved &amp; history</button>
+    </nav>
+    <div class="rail-bottom">
+      <button class="nav-button" data-page="settings"><span data-icon="settings"></span>Settings</button>
+      <div class="rail-note"><span class="rail-note-dot"></span><span>Windows desktop app</span></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span class="breadcrumb"><span data-icon="layout"></span><span>Workspace</span><span data-icon="chevron"></span><strong id="page-name">Translate</strong></span>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-button" title="Toggle light or dark theme" aria-label="Toggle light or dark theme"><span data-icon="moon"></span></button>
+        <button id="quick-snip" class="button small outlined"><span data-icon="scan"></span>Quick snip</button>
+      </div>
+    </header>
+    <main id="content">
+      <section data-view="translate">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> TRANSLATION WORKSPACE</span>
+            <h1>Translate anything.</h1>
+            <p>Translate text, images, documents, and websites from one workspace.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="art-sparkle">✦</span>
+            <div class="art-card art-english"><span>EN</span><strong>Aa</strong><i></i></div>
+            <div class="art-card art-chinese"><span>中文</span><strong>译</strong><i></i></div>
+            <span class="art-swap" data-icon="swap"></span>
+          </div>
+        </div>
+        <div class="mode-tabs" role="group" aria-label="Translation input">
+          <button class="chip active" data-mode="text" aria-pressed="true"><span data-icon="text"></span>Text</button>
+          <button class="chip" data-mode="image" aria-pressed="false"><span data-icon="image"></span>Images</button>
+          <button class="chip" data-mode="camera" aria-pressed="false"><span data-icon="camera"></span>Camera</button>
+          <button class="chip" data-mode="document" aria-pressed="false"><span data-icon="file"></span>Documents</button>
+          <button class="chip" data-mode="website" aria-pressed="false"><span data-icon="globe"></span>Websites</button>
+        </div>
+        <div id="translate-card" class="surface">
+          <div class="language-bar">
+            <label><span>FROM</span><select id="source-language" aria-label="Source language"></select></label>
+            <button id="swap-languages" class="icon-button swap" title="Swap languages" aria-label="Swap languages"><span data-icon="swap"></span></button>
+            <label><span>TO</span><select id="target-language" aria-label="Target language"></select></label>
+          </div>
+          <div data-mode-view="text">
+            <div class="translation-grid">
+              <div class="text-panel">
+                <div class="field-label">Original text</div>
+                <textarea id="source-text" aria-label="Original text" placeholder="Enter or paste text" maxlength="5000" spellcheck="false" dir="auto"></textarea>
+                <div id="source-romanization" class="romanization" hidden></div>
+                <div class="text-tools">
+                  <button class="icon-button" id="dictate" title="Dictate" aria-label="Dictate"><span data-icon="mic"></span></button>
+                  <button class="icon-button" id="open-handwriting" title="Handwriting" aria-label="Handwriting"><span data-icon="pen"></span></button>
+                  <button class="icon-button" id="paste-text" title="Paste from clipboard" aria-label="Paste from clipboard"><span data-icon="clipboard"></span></button>
+                  <button class="icon-button" id="speak-original" title="Listen to original" aria-label="Listen to original"><span data-icon="volume"></span></button>
+                  <button class="icon-button clear-text" id="clear-text" title="Clear text" aria-label="Clear text"><span data-icon="x"></span></button>
+                  <span id="character-count">0 / 5,000</span>
+                </div>
+              </div>
+              <div class="text-panel translated-panel">
+                <div class="field-label"><span>Translation</span><span id="detected-language"></span></div>
+                <div id="target-text" class="output placeholder" aria-live="polite" dir="auto">Translation appears here</div>
+                <div id="target-romanization" class="romanization" hidden></div>
+                <div class="text-tools">
+                  <button class="icon-button" id="speak-translation" title="Listen to translation" aria-label="Listen to translation" disabled><span data-icon="volume"></span></button>
+                  <button class="icon-button" id="copy-translation" title="Copy translation" aria-label="Copy translation" disabled><span data-icon="copy"></span></button>
+                  <button class="icon-button" id="star-translation" title="Save phrase" aria-label="Save phrase" disabled><span data-icon="star"></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="engine-controls">
+                <span id="engine-label" class="engine-label"><span class="status-dot"></span><span>Antigravity ACP · Gemini 3.8 Flash</span></span>
+                <button class="button small quiet" id="engine-switch" type="button">Use Google Translate</button>
+              </div>
+              <button class="button primary" id="translate-text"><span data-icon="translate"></span>Translate</button>
+            </div>
+            <div id="text-details" class="text-details" hidden></div>
+          </div>
+          <div class="mode-content" data-mode-view="image" hidden>
+            <label class="dropzone" id="dropzone" for="image-file"><span class="tile-icon" data-icon="image"></span><strong>Choose an image or drag it here</strong><span>PNG, JPEG, WebP, BMP, GIF or TIFF · up to 18 MB</span><span class="button outlined">Browse files</span></label>
+            <input id="image-file" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff" hidden>
+            <div class="inline-actions"><button class="button outlined" id="paste-image"><span data-icon="clipboard"></span>Paste image</button><button class="button quiet google-tool" data-tool="image"><span data-icon="external"></span>Google image tools</button></div>
+          </div>
+          <div class="mode-content" data-mode-view="camera" hidden>
+            <div class="feature-block"><div class="tile-icon" data-icon="camera"></div><div><h2>Translate with your camera</h2><p>Take a frame or let WinTranslate scan the view as it changes.</p></div></div>
+            <video id="camera-preview" playsinline autoplay muted hidden></video>
+            <div class="inline-actions"><button class="button primary" id="camera-toggle"><span data-icon="camera"></span>Start camera</button><button class="button outlined" id="camera-capture" disabled><span data-icon="scan"></span>Translate frame</button><label class="switch-line"><input type="checkbox" id="camera-live">Live scan</label></div>
+          </div>
+          <div class="mode-content" data-mode-view="document" hidden>
+            <div class="feature-block"><div class="tile-icon" data-icon="file"></div><div><h2>Translate a document</h2><p>Google Translate opens in your browser. Upload a DOCX, PDF, PPTX, or XLSX and download the translated file there.</p></div></div>
+            <button class="button primary google-tool" data-tool="document">Open Google document translator<span data-icon="external"></span></button>
+          </div>
+          <div class="mode-content" data-mode-view="website" hidden>
+            <div class="feature-block"><div class="tile-icon" data-icon="globe"></div><div><h2>Translate a website</h2><p>Open a web address in Google Translate with your selected languages.</p></div></div>
+            <form id="website-form" class="inline-actions"><input type="text" id="website-url" placeholder="https://example.com" aria-label="Website address" required><button class="button primary" type="submit">Open website translator<span data-icon="external"></span></button></form>
+          </div>
+        </div>
+        <div id="image-result"></div>
+        <div class="section-label"><h2>Quick tools</h2><span>Built for your desktop</span></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-jump="conversation"><span class="tile-icon teal" data-icon="conversation"></span><span><strong>Conversation</strong><small>Speak in two languages</small></span><span class="arrow" data-icon="arrow"></span></button>
+          <button class="quick-card" data-jump="snip"><span class="tile-icon lavender" data-icon="scan"></span><span><strong>Screen snip</strong><small>Translate part of your screen</small></span><span class="arrow" data-icon="arrow"></span></button>
+          <button class="quick-card" data-jump="captions"><span class="tile-icon amber" data-icon="captions"></span><span><strong>Live captions</strong><small>Subtitle your presentation</small></span><span class="arrow" data-icon="arrow"></span></button>
+        </div>
+      </section>
+      <section data-view="conversation" hidden>
+        <header class="view-heading"><span class="tile-icon teal" data-icon="conversation"></span><div><h1>Conversation</h1><p>Speak in turns or automatically switch between English and Chinese.</p></div></header>
+        <div class="surface">
+          <div class="language-bar">
+            <label><span>SPEAKER A</span><select id="conversation-a" aria-label="Speaker A language"></select></label><span class="pair-symbol" data-icon="swap"></span>
+            <label><span>SPEAKER B</span><select id="conversation-b" aria-label="Speaker B language"></select></label>
+          </div>
+          <div class="conversation-controls">
+            <button id="speak-a" class="button outlined"><span data-icon="mic"></span>Speak as A</button>
+            <button id="speak-b" class="button outlined"><span data-icon="mic"></span>Speak as B</button>
+            <button id="conversation-auto" class="button primary"><span data-icon="conversation"></span>Auto English / Chinese</button>
+            <label class="switch-line"><input type="checkbox" id="read-conversation">Read translations aloud</label>
+          </div>
+          <div class="session-status" id="conversation-status" role="status">Ready to listen</div>
+          <div id="conversation-log" class="transcript" aria-live="polite"></div>
+          <form id="conversation-form" class="inline-actions panel-form">
+            <select id="typed-speaker" aria-label="Typed message speaker"><option value="a">Speaker A</option><option value="b">Speaker B</option></select>
+            <input id="typed-message" aria-label="Conversation message" placeholder="Type a message instead" maxlength="5000" required>
+            <button class="button primary" type="submit"><span data-icon="arrow"></span>Send</button>
+          </form>
+          <div class="card-footer transcript-footer"><button class="button quiet" data-clear="conversation"><span data-icon="trash"></span>Clear</button><button class="button outlined" data-export="conversation"><span data-icon="download"></span>Save transcript</button></div>
+        </div>
+      </section>
+      <section data-view="snip" hidden>
+        <header class="view-heading"><span class="tile-icon lavender" data-icon="scan"></span><div><h1>Screen snip</h1><p>Translate a selected area directly on your desktop.</p></div></header>
+        <div class="surface">
+          <div class="language-bar">
+            <label><span>FROM</span><select id="snip-source" aria-label="Snip source language"></select></label><span class="pair-symbol" data-icon="arrow"></span>
+            <label><span>TO</span><select id="snip-target" aria-label="Snip target language"></select></label>
+          </div>
+          <div class="mode-content">
+            <div class="dropzone static-drop"><span class="tile-icon lavender" data-icon="scan"></span><strong>Translate in place</strong><span>Drag over text and release. The translated image appears over the same area.</span><button class="button primary" id="capture-snip"><span data-icon="scan"></span>Start snip</button><kbd id="snip-shortcut">Ctrl + Alt + S</kbd></div>
+          </div>
+        </div>
+      </section>
+      <section data-view="captions" hidden>
+        <header class="view-heading"><span class="tile-icon amber" data-icon="captions"></span><div><h1>Live captions</h1><p>Translate your microphone audio into subtitles for PowerPoint and other presentations.</p></div></header>
+        <div class="surface">
+          <div class="language-bar">
+            <label><span>SPOKEN LANGUAGE</span><select id="caption-source" aria-label="Spoken language"></select></label><span class="pair-symbol" data-icon="arrow"></span>
+            <label><span>CAPTION LANGUAGE</span><select id="caption-target" aria-label="Caption language"></select></label>
+          </div>
+          <div class="caption-settings">
+            <label>Display<select id="caption-display"></select></label>
+            <label>Position<select id="caption-position"><option value="bottom">Bottom</option><option value="top">Top</option></select></label>
+            <label>Caption size<select id="caption-size"><option value="24">Small</option><option value="34" selected>Medium</option><option value="46">Large</option><option value="56">Extra large</option></select></label>
+            <label>Translation speed<select id="caption-speed"><option value="realtime">Realtime (Fast)</option><option value="engine">Match main engine</option></select></label>
+            <label class="switch-line"><input type="checkbox" id="caption-bilingual" checked>Show original</label>
+          </div>
+          <div class="caption-stage"><div class="stage-label"><span data-icon="layout"></span>OVERLAY PREVIEW</div><div id="caption-preview"><small>Live caption preview</small><strong>Translated speech appears here</strong></div></div>
+          <div class="card-footer"><span class="session-status" id="caption-status" role="status">Ready to listen</span><div class="inline-actions"><button class="button outlined" id="toggle-overlay"><span data-icon="layout"></span>Show overlay</button><button class="button primary" id="start-captions"><span data-icon="mic"></span>Start captions</button></div></div>
+        </div>
+        <div class="section-label"><h2>Session transcript</h2><button class="button quiet" data-export="captions"><span data-icon="download"></span>Save transcript</button></div>
+        <div id="caption-log" class="surface transcript" aria-live="polite"></div>
+      </section>
+      <section data-view="library" hidden>
+        <header class="view-heading"><span class="tile-icon lavender" data-icon="bookmark"></span><div><h1>Saved &amp; history</h1><p>Return to translated phrases and transcripts saved on this device.</p></div></header>
+        <div class="mode-tabs" role="group" aria-label="Library filters">
+          <button class="chip active" data-library="saved" aria-pressed="true"><span data-icon="star"></span>Saved phrases</button>
+          <button class="chip" data-library="history" aria-pressed="false"><span data-icon="history"></span>History</button>
+          <button class="chip" data-library="transcripts" aria-pressed="false"><span data-icon="file"></span>Transcripts</button>
+        </div>
+        <div class="library-toolbar"><input id="library-search" type="search" placeholder="Search your library" aria-label="Search library"><button class="button quiet" id="clear-history" hidden><span data-icon="trash"></span>Clear history</button></div>
+        <div class="surface" id="library-list"></div>
+      </section>
+      <section data-view="settings" hidden>
+        <header class="view-heading"><span class="tile-icon" data-icon="settings"></span><div><h1>Settings</h1><p>Set your appearance, speech preferences, and translation engine.</p></div></header>
+        <div class="surface settings-card">
+          <div class="setting-row"><div><h2>Appearance</h2><p>Choose light, dark, or follow Windows.</p></div><select id="theme-setting" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          <div class="setting-row"><div><h2>Translation engine</h2><p>Antigravity ACP uses Gemini via your local Antigravity account. Google Translate uses Google's free web translator.</p></div><select id="engine-setting" aria-label="Translation engine"><option value="acp">Antigravity ACP · Gemini</option><option value="google">Google Translate · Online</option></select></div>
+          <div class="setting-row"><div><h2>Antigravity ACP model</h2><p>Choose speed vs. depth for Antigravity ACP translations.</p></div><select id="acp-model-setting" aria-label="Antigravity ACP model"><option value="gemini-3.8-flash:low">Gemini 3.8 Flash (Fast)</option><option value="gemini-3.8-flash:high">Gemini 3.8 Flash (High reasoning)</option><option value="gemini-4-hydrogen:low">Gemini 4 Hydrogen (Balanced)</option><option value="gemini-4-hydrogen:medium">Gemini 4 Hydrogen (Highest quality)</option></select></div>
+          <div class="setting-row"><div><h2>Antigravity account</h2><p id="acp-status">Checking Antigravity ACP connection…</p></div><div class="inline-actions"><button class="button outlined" id="acp-login" type="button">Sign in with Google</button><button class="button quiet" id="acp-logout" type="button" hidden>Sign out</button></div></div>
+          <div class="setting-row"><div><h2>Google account (Google Translate)</h2><p id="google-auth-status">Sign in with your Google account to reduce rate limits and keep Google web tools signed in.</p></div><div class="inline-actions"><button class="button outlined" id="google-login" type="button">Sign in with Google</button><button class="button quiet" id="google-logout" type="button" hidden>Sign out</button></div></div>
+          <div class="setting-row"><div><h2>Speech recognition</h2><p>Whisper processes microphone audio on your PC after the first model download.</p></div><button class="button outlined" data-prepare="speech"><span data-icon="download"></span>Prepare speech model</button></div>
+          <div class="setting-row"><div><h2>Microphone</h2><p>Choose the input device used for dictation, conversations, and captions.</p></div><select id="microphone-setting" aria-label="Microphone"><option value="">System default</option></select></div>
+          <div class="setting-row"><div><h2>Voice quality</h2><p>Choose natural neural voices or local Windows voices when reading translations aloud.</p></div><select id="voice-setting" aria-label="Voice quality"><option value="natural">Natural (Neural · Online)</option><option value="system">System voice (Local)</option></select></div>
+          <div class="setting-row"><div><h2>Playback speed</h2><p>Applies when listening to translated speech.</p></div><select id="speed-setting" aria-label="Playback speed"><option value="normal">Normal</option><option value="slow">Slow</option><option value="slower">Slower</option></select></div>
+          <div class="setting-row"><div><h2>Keyboard shortcuts</h2><p>Windows-wide shortcuts for capture, clipboard translation, and the caption overlay.</p></div><div class="shortcut-list" id="shortcuts-list"></div></div>
+          <div class="setting-row"><div><h2>Data and connectivity</h2><p>Microphone audio and image OCR run locally on this PC. Antigravity ACP translates through your local Antigravity CLI and Google account. Google Translate sends text and handwriting strokes to Google using your optional Google session. Saved phrases and transcripts stay on this PC.</p></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="handwriting-dialog"><div class="dialog-header"><div><h2>Handwriting input</h2><p>Draw one character, then choose a match.</p></div><button class="icon-button" id="close-handwriting" aria-label="Close handwriting"><span data-icon="x"></span></button></div>
+    <select id="handwriting-language" aria-label="Handwriting language"></select>
+    <canvas id="writing-pad" width="480" height="220" aria-label="Handwriting pad"></canvas>
+    <div id="handwriting-results" class="inline-actions" role="status"></div>
+    <div class="inline-actions"><button class="button outlined" id="reset-handwriting">Clear</button><button class="button primary" id="recognize-handwriting">Recognize</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
